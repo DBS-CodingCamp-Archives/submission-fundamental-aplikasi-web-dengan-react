@@ -8,10 +8,9 @@ import { notFound } from '../utils/content';
 function NotFound() {
   const { darkMode } = useContext(DarkMode);
   const { language } = useContext(Language);
-  const title = '404';
 
   return (
-    <LandingPageLayout title={title}>
+    <LandingPageLayout title="404">
       <div className="w-full max-w-2xl text-center">
         <div className="relative mb-8">
           <h1

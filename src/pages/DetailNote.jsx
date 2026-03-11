@@ -1,18 +1,18 @@
 import { useContext } from 'react';
 import { FaRegTrashCan } from 'react-icons/fa6';
 import { IoArchive } from 'react-icons/io5';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { LandingPageLayout } from '../components/layouts/LandingPageLayout';
 import { DarkMode } from '../contexts/DarkMode';
 import { Language } from '../contexts/Language';
 import { useActionNote } from '../hooks/useActionNote';
 import { useGetDetailNote } from '../hooks/useGetDetailNote';
-import { detailNotePage } from '../utils/content';
+import { detailNotePage, notFound } from '../utils/content';
 import { formatedDate } from '../utils/formated-date';
 
 function DetailNote() {
   const { noteId } = useParams();
-  const { note } = useGetDetailNote(noteId);
+  const { note, isLoading } = useGetDetailNote(noteId);
   const { handleArchiveNote, handleDeleteNote } = useActionNote(
     noteId,
     note?.archived,
@@ -28,18 +28,30 @@ function DetailNote() {
         <div
           className={`relative p-6 space-y-6 backdrop-blur-sm sm:p-8 md:p-10 rounded-[22px] ${darkMode ? 'bg-slate-900' : 'bg-white'}`}
         >
-          {!note ? (
+          {isLoading  && (
             <div className="space-y-4 animate-pulse">
               <div className="w-24 h-7 bg-slate-200 rounded-2xl" />
               <div className="w-2/3 h-12 bg-slate-200 rounded-2xl" />
               <div className="w-40 h-5 rounded-lg bg-slate-200" />
               <div className="h-32 bg-slate-200 rounded-2xl" />
             </div>
-          ) : (
+          )}
+
+          {!note && !isLoading && (
+            <div className="space-y-4 text-center">
+              <h1
+                className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}
+              >
+                {notFound.noteNotFound[language]}
+              </h1>
+            </div>
+          )}
+
+          {note && !isLoading && (
             <>
               <header className="space-y-4">
                 <span
-                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${note.archived ? 'bg-slate-900 text-slate-100' : 'bg-emerald-100 text-emerald-700'}`}
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${note?.archived ? 'bg-slate-900 text-slate-100' : 'bg-emerald-100 text-emerald-700'}`}
                 >
                   {note?.archived
                     ? detailNotePage.bagdeNote?.archived[language]
